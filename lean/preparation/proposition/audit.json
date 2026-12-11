@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is allowed for either parameter and for the shift. Equal parameters occur only at the pair of ones, and natural indices and heaps include zero.",
+      "clause": "positive-coprime-parameters-and-shift",
+      "conclusion": "For every triple meeting these assumptions, the target requires both the classification of nonempty shifts and the exact period count.",
+      "definitions": "Positive integers are natural numbers strictly greater than zero here, and natural coprimality represents a greatest common divisor of one.",
+      "dependencies": "The mathematical hypotheses use natural order and natural coprimality from Mathlib. They are independent of the later carry and count definitions.",
+      "hypotheses": "The outer implications require positivity of both parameters, their coprimality and positivity of the shift, exactly as stated in the source setup.",
+      "nonvacuity": "The pair of ones satisfies the parameter assumptions, and a shift of one satisfies the shift assumption.",
+      "quantifiers": "The two natural parameters are universally quantified before the universal natural shift, so the claims cover each admissible triple.",
+      "scope_and_credit": "The parameter assumptions come from Larsson and Manabe on page eighteen. The primitive quadratic restriction belongs to the special case in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at zero. The lower endpoint of a collision may be zero, and the upper endpoint may lie in a later heap period.",
+      "clause": "bracket-image-and-collisions",
+      "conclusion": "The predicate is true precisely when the heap itself and the heap plus the positive shift belong to the image of the bracket sequence.",
+      "definitions": "The sum uses the original index, its floor quotient by the first parameter and its floor quotient by the second with the source coefficients. Each quotient is natural division.",
+      "dependencies": "Membership expands to equality with a sequence value at a natural index. The collision predicate supplies a decision instance for later finite filtering.",
+      "hypotheses": "The outer positivity assumptions make both divisions the stated floor operations, and all sequence values belong to the nonnegative heap domain.",
+      "nonvacuity": "With both parameters one and shift four, indices zero and one give a collision at heap zero.",
+      "quantifiers": "The sequence is defined at every natural index. A fixed natural heap qualifies through two independent existential indices for the two image values.",
+      "scope_and_credit": "The bracket expression and lower endpoint convention follow Question Twenty on page eighteen. Equation One gives the earlier bracket expression with the second coefficient written as a game parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive multiple of the heap period has zero remainder. It is included by the same definition as any shift of nonzero remainder.",
+      "clause": "period-and-shift-remainder",
+      "conclusion": "The target states the classification through the shift remainder and counts in blocks of the heap-period length in Question Twenty.",
+      "definitions": "The index period is the product of the parameters. The heap period is the first parameter times the sum of the first and three times the second. The remainder is taken modulo that heap period.",
+      "dependencies": "Equation Fifteen gives the heap drift under an index increment by the product of the parameters. The target uses natural multiplication and Euclidean remainder.",
+      "hypotheses": "Both periods are positive because both parameters are positive. The index period is a multiple of both floor denominators.",
+      "nonvacuity": "For the two unit parameters the index period is one and the heap period is four, so positive shifts realize both zero and nonzero remainders.",
+      "quantifiers": "The index period, heap period and shift remainder are determined separately for each admissible parameter pair and each positive shift.",
+      "scope_and_credit": "The heap period comes from Larsson and Manabe. Naming the index product and reducing the shift to its remainder are part of the frozen arithmetic formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An offset divisible by the divisor leaves the zero-carry weight equal to the divisor and the one-carry weight equal to zero. Divisor one always has this behavior.",
+      "clause": "two-carry-weights",
+      "conclusion": "The Lean conditional agrees with both branches of the displayed weight. Natural subtraction agrees with integer subtraction here because the remainder is below the divisor.",
+      "definitions": "The zero-carry weight subtracts the offset remainder from the divisor. The one-carry weight is the offset remainder itself.",
+      "dependencies": "The weights use natural remainder, subtraction and a conditional. They feed both the positive-weight witness and the summands.",
+      "hypotheses": "All mathematical calls use one of the strictly positive parameters as the divisor. The witness bounds and the summation ranges restrict the carry to zero or one.",
+      "nonvacuity": "The zero offset gives a positive zero-carry weight for either parameter. An offset of one for divisor two gives a positive weight in each branch.",
+      "quantifiers": "The displayed weight is read at a positive integer divisor, each natural offset below the index period and either of the two natural carry values.",
+      "scope_and_credit": "The carry weights are auxiliary definitions for the new formal statement. The paper asks for the classification and count, and the target expresses those requests through the weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero offset and zero carries are allowed. A carry with zero weight cannot make the right-hand side true even when the arithmetic equality is satisfied.",
+      "clause": "nonempty-shift-classification",
+      "conclusion": "The remainder equals the bracket value at the offset plus the two listed carry increments, with both weights strictly positive. The biconditional asserts both implications.",
+      "definitions": "The left-hand side uses the image-based collision predicate. The right-hand side fixes the same shift remainder and evaluates each carry weight at its own parameter.",
+      "dependencies": "This clause uses the bracket value, the shift remainder and both carry weights already defined in the same proposition.",
+      "hypotheses": "Positive coprime parameters and a positive shift are the shared outer assumptions. The offset and carry bounds are part of the right-hand witness.",
+      "nonvacuity": "For the two unit parameters and shift four, zero offset and zero carries meet the conditions. Shift one has no admissible witness for that parameter pair.",
+      "quantifiers": "For every admissible triple there exists a colliding heap exactly when there exist a natural offset below the index period and two binary carries satisfying the three conditions.",
+      "scope_and_credit": "This is the first request within Question Twenty part one. The specific bounded test is the target formulation of the authors’ question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period starting at zero is included. The left endpoint belongs to the interval and the right endpoint belongs to the next one. Zero-weight terms contribute zero.",
+      "clause": "all-heap-period-counts",
+      "conclusion": "The exact per-period count equals the triple finite sum. Each qualifying starting heap contributes once to the left-hand cardinality.",
+      "definitions": "Filtering the natural half-open heap interval by the collision predicate gives the finite set whose cardinality is counted. The sum multiplies the two weights when the remainder equality holds and contributes zero otherwise.",
+      "dependencies": "Mathlib supplies the natural interval, finite filtering and finite sum. Classical decidability allows membership testing in the finite filter without a computational assumption on the image.",
+      "hypotheses": "The count has the same positive coprime parameters and positive shift as the first conjunct. The predicate tests the shifted heap in the entire image.",
+      "nonvacuity": "With both parameters one and shift four, each heap period has exactly one colliding heap, and the sole positive summand has value one.",
+      "quantifiers": "The count equality holds for every natural period index. The finite sum ranges over every offset below the index period and each choice of the two binary carries.",
+      "scope_and_credit": "This is the second request within Question Twenty part one. Theorem Nine supplies a count for the second-parameter shift in the primitive quadratic regime. The frozen sum covers the full parameter and shift domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3551bbf38f51d635d826f16e0975cd3b6e22b4ef7789fdef5465c1972ad215d",
+  "repository": "lean4human/L4H-20261211-215951-EB9B-ShiftCollisionCountsForThreeTermBracketExpressions",
+  "reviewer_operation": "site-review-cWKs47t3m7MTL0dUghGZlLokUgQbI839myFvG_AVVjc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover both requests in the first numbered part of Question Twenty. The source setup is on page eighteen and the two requests are on page nineteen. The target keeps the original positive coprime parameters, positive shifts, actual bracket image, collision endpoints and heap-period length. It gives an explicit biconditional and count under those same assumptions, with a half-open block specified for every nonnegative period index. Question Twenty part two concerns the three-region residue pattern. Part three separately asks for an arbitrary-expression characterization, the existence and rationality of collision density, and an analogous closed form. Theorem Nine and the recorded rational-density theorem have the special-case and separate-subquestion scopes described in the review.",
+  "source_digest": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d",
+  "target_id": "proposition"
+}

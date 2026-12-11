@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ and $\\delta$ be positive integers with $\\gcd(a,\\delta)=1$. Let $k$ be any positive integer. The sequence indices and heap sizes are nonnegative integers.",
+      "id": "positive-coprime-parameters-and-shift",
+      "lean_fragment": "  ∀ (a δ : ℕ), 0 < a → 0 < δ → Nat.Coprime a δ →\n    ∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the bracket sequence, its image, and its collision set by\n\n$$\nw_n=n+a\\left\\lfloor\\frac{n}{a}\\right\\rfloor+(a+\\delta)\\left\\lfloor\\frac{n}{\\delta}\\right\\rfloor,\\qquad W=\\{w_n:n\\ge 0\\},\\qquad C(k)=\\{x\\in W:x+k\\in W\\}.\n$$",
+      "id": "bracket-image-and-collisions",
+      "lean_fragment": "      let w := fun n : ℕ => n + a * (n / a) + (a + δ) * (n / δ)\n      let collides := fun x : ℕ =>\n        (∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which shifts $k$ is $C(k)$ nonempty, and how many collisions occur in one heap period of length $h=(3\\delta+a)a$? Establish the following arithmetic classification and count.\n\nPut $q=a\\delta$ and $t=k\\bmod h$. For $d>0$, $0\\le\\ell<q$, and $e\\in\\{0,1\\}$, set",
+      "id": "period-and-shift-remainder",
+      "lean_fragment": "      let q := a * δ\n      let h := (3 * δ + a) * a\n      let w := fun n : ℕ => n + a * (n / a) + (a + δ) * (n / δ)\n      let collides := fun x : ℕ =>\n        (∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + k)\n      letI : DecidablePred collides := fun x => Classical.propDecidable (collides x)\n      let t := k % h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $q=a\\delta$ and $t=k\\bmod h$. For $d>0$, $0\\le\\ell<q$, and $e\\in\\{0,1\\}$, set\n\n$$\nB_d(\\ell,e)=\\begin{cases}\nd-(\\ell\\bmod d),&e=0,\\\\\n\\ell\\bmod d,&e=1.\n\\end{cases}\n$$",
+      "id": "two-carry-weights",
+      "lean_fragment": "      let weight := fun d ℓ carry : ℕ =>\n        if carry = 0 then d - ℓ % d else ℓ % d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $C(k)$ is nonempty exactly when there are $0\\le\\ell<q$ and $u,v\\in\\{0,1\\}$ satisfying\n\n$$\nt=w_\\ell+au+(a+\\delta)v,\\qquad B_a(\\ell,u)>0,\\qquad B_\\delta(\\ell,v)>0.\n$$",
+      "id": "nonempty-shift-classification",
+      "lean_fragment": "      ((∃ x : ℕ, collides x) ↔\n        ∃ ℓ u v : ℕ, ℓ < q ∧ u < 2 ∧ v < 2 ∧\n          t = w ℓ + a * u + (a + δ) * v ∧\n          0 < weight a ℓ u ∧ 0 < weight δ ℓ v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that for every integer $j\\ge 0$,\n\n$$\n\\left|C(k)\\cap[jh,(j+1)h)\\right|=\n\\sum_{\\ell=0}^{q-1}\\ \\sum_{u=0}^{1}\\ \\sum_{v=0}^{1}\n\\mathbf{1}_{\\{t=w_\\ell+au+(a+\\delta)v\\}}\\,\nB_a(\\ell,u)B_\\delta(\\ell,v).\n$$\n\nHere $\\mathbf{1}_{\\{P\\}}$ equals one when $P$ holds and zero otherwise. Each element of the collision set is counted once.",
+      "id": "all-heap-period-counts",
+      "lean_fragment": "      let count : ℕ :=\n        (Finset.range q).sum (fun ℓ =>\n          (Finset.range 2).sum (fun u =>\n            (Finset.range 2).sum (fun v =>\n              if t = w ℓ + a * u + (a + δ) * v then\n                weight a ℓ u * weight δ ℓ v\n              else 0)))\n      ((∃ x : ℕ, collides x) ↔\n        ∃ ℓ u v : ℕ, ℓ < q ∧ u < 2 ∧ v < 2 ∧\n          t = w ℓ + a * u + (a + δ) * v ∧\n          0 < weight a ℓ u ∧ 0 < weight δ ℓ v) ∧\n      (∀ j : ℕ, ((Finset.Ico (j * h) ((j + 1) * h)).filter collides).card = count)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90afb9bc0e1516aeffd0baace616ab29b509ec48",
+  "reading": {
+    "en": {
+      "contribution": "The target supplies an explicit residue test for each positive shift and a finite weighted sum for the exact count in every heap period. The two weights record how often adding an index offset crosses a boundary in each floor term.",
+      "credit": "Urban Larsson and Hikaru Manabe posed the first part of Question Twenty in version two of Additive Subtraction Games. Their Theorem Nine counts collisions in the primitive quadratic regime when the shift equals the second parameter. The carry test and sum are the formulation of the new Lean target.",
+      "motivation": "Urban Larsson and Hikaru Manabe ask which positive shifts produce overlap in the values of their three-term bracket expression and how the number of colliding heap sizes in one period depends on the parameters and the shift.",
+      "statement": "Define the bracket sequence, its image, and its collision set by\n\n$$\nw_n=n+a\\left\\lfloor\\frac{n}{a}\\right\\rfloor+(a+\\delta)\\left\\lfloor\\frac{n}{\\delta}\\right\\rfloor,\\qquad W=\\{w_n:n\\ge 0\\},\\qquad C(k)=\\{x\\in W:x+k\\in W\\}.\n$$\n\nFor which shifts $k$ is $C(k)$ nonempty, and how many collisions occur in one heap period of length $h=(3\\delta+a)a$? Establish the following arithmetic classification and count.\n\nPut $q=a\\delta$ and $t=k\\bmod h$. For $d>0$, $0\\le\\ell<q$, and $e\\in\\{0,1\\}$, set\n\n$$\nB_d(\\ell,e)=\\begin{cases}\nd-(\\ell\\bmod d),&e=0,\\\\\n\\ell\\bmod d,&e=1.\n\\end{cases}\n$$\n\nShow that $C(k)$ is nonempty exactly when there are $0\\le\\ell<q$ and $u,v\\in\\{0,1\\}$ satisfying\n\n$$\nt=w_\\ell+au+(a+\\delta)v,\\qquad B_a(\\ell,u)>0,\\qquad B_\\delta(\\ell,v)>0.\n$$\n\nShow also that for every integer $j\\ge 0$,\n\n$$\n\\left|C(k)\\cap[jh,(j+1)h)\\right|=\n\\sum_{\\ell=0}^{q-1}\\ \\sum_{u=0}^{1}\\ \\sum_{v=0}^{1}\n\\mathbf{1}_{\\{t=w_\\ell+au+(a+\\delta)v\\}}\\,\nB_a(\\ell,u)B_\\delta(\\ell,v).\n$$\n\nHere $\\mathbf{1}_{\\{P\\}}$ equals one when $P$ holds and zero otherwise. Each element of the collision set is counted once.",
+      "title": "Shift collisions of three-term bracket expressions"
+    },
+    "zh": {
+      "contribution": "冻结命题用显式余数判据逐一判断正移位，并以有限加权和给出每个堆周期的确切碰撞数。两个权重分别记录指标偏移在对应取整项中产生进位和不产生进位的余数个数。",
+      "credit": "Urban Larsson 与 Hikaru Manabe 在《Additive Subtraction Games》第二版的问题二十第一小问提出这两个要求。他们在定理九中求出原始二次参数区间内、移位等于第二个参数时的碰撞数。进位判据及加权和是本次形式化给出的待证表述。",
+      "motivation": "Urban Larsson 与 Hikaru Manabe 提问：哪些正移位会使三项括号表达式的值域产生碰撞，以及每个堆周期的碰撞数如何随移位和两个参数变化。",
+      "statement": "定义括号数列、值域和碰撞集如下。\n\n$$\nw_n=n+a\\left\\lfloor\\frac{n}{a}\\right\\rfloor+(a+\\delta)\\left\\lfloor\\frac{n}{\\delta}\\right\\rfloor,\\qquad W=\\{w_n:n\\ge 0\\},\\qquad C(k)=\\{x\\in W:x+k\\in W\\}.\n$$\n\n哪些移位 $k$ 使 $C(k)$ 非空？在长度为 $h=(3\\delta+a)a$ 的一个堆周期中，有多少个碰撞？请证明以下算术判据和计数公式。\n\n令 $q=a\\delta$，$t=k\\bmod h$。对 $d>0$、$0\\le\\ell<q$ 和 $e\\in\\{0,1\\}$，定义\n\n$$\nB_d(\\ell,e)=\\begin{cases}\nd-(\\ell\\bmod d),&e=0,\\\\\n\\ell\\bmod d,&e=1.\n\\end{cases}\n$$\n\n证明 $C(k)$ 非空当且仅当存在 $0\\le\\ell<q$ 和 $u,v\\in\\{0,1\\}$ 满足\n\n$$\nt=w_\\ell+au+(a+\\delta)v,\\qquad B_a(\\ell,u)>0,\\qquad B_\\delta(\\ell,v)>0.\n$$\n\n并证明对每个整数 $j\\ge 0$，都有\n\n$$\n\\left|C(k)\\cap[jh,(j+1)h)\\right|=\n\\sum_{\\ell=0}^{q-1}\\ \\sum_{u=0}^{1}\\ \\sum_{v=0}^{1}\n\\mathbf{1}_{\\{t=w_\\ell+au+(a+\\delta)v\\}}\\,\nB_a(\\ell,u)B_\\delta(\\ell,v).\n$$\n\n其中 $\\mathbf{1}_{\\{P\\}}$ 在 $P$ 成立时为一，否则为零。碰撞集的每个元素只计一次。",
+      "title": "三项括号表达式的移位碰撞"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215951-EB9B-ShiftCollisionCountsForThreeTermBracketExpressions",
+  "review_scope": {
+    "boundary_cases": "Unit parameters, the zero offset and the zero period index are in scope. Positive multiples of the heap period have zero shift remainder. The carry with value one contributes zero for a zero divisor remainder. Half-open endpoints count each heap in its own period.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives a biconditional with a bounded residue test using two positive weights. The second gives a natural cardinality equal to an explicit finite sum in every half-open heap period.",
+      "correspondence": "The same bracket expression and lower collision endpoint occur in both statements. The residue test answers the nonemptiness request and the sum computes the requested period count from the given parameters and shift.",
+      "definitions": "Natural division by a positive denominator implements each floor. Two independent natural index witnesses implement membership of a heap and its forward shift in the actual image. The target names the index period and packages the two carry counts as natural weights.",
+      "hypotheses": "The two parameters are universally quantified coprime positive natural numbers and the shift is an arbitrary positive natural number. Natural indices and heaps begin at zero. The domain includes all three parameter regimes in Question Twenty.",
+      "reviewer": "site-review-cWKs47t3m7MTL0dUghGZlLokUgQbI839myFvG_AVVjc",
+      "scope": "The two conclusions cover the first numbered part of Question Twenty. The three-region residue pattern and the questions about arbitrary finite bracket expressions are separately stated parts of the paper.",
+      "source_statement": "Section Seven, Question Twenty, defines the sequence, its image, the positive-shift collision set and the heap-period count on page eighteen. Its first numbered part asks both for the nonempty shifts and for the count on page nineteen."
+    },
+    "dependencies": "Equation Fifteen supplies the heap drift across the index period in the source. The Lean target imports Mathlib and gives its own sequence, predicate and weights. The target states the classification and the cardinality as proof obligations.",
+    "domains": "Parameters, shifts, indices, heaps, remainders, carries, weights and cardinalities use natural numbers. The parameters and shift are strictly positive. The formal half-open interval contains precisely the natural heaps in one aligned period.",
+    "nonvacuity": "The two unit parameters satisfy positivity and coprimality. Their bracket sequence consists of multiples of four. A shift of four has collisions, while a shift of one has none, so both sides of the classification have genuine instances.",
+    "preparer": "site-publication-90afb9bc0e1516aeffd0baace616ab29b509ec48",
+    "reviewer": "site-review-cWKs47t3m7MTL0dUghGZlLokUgQbI839myFvG_AVVjc",
+    "source_sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d",
+    "target_digest": "dfeff8fbb37fc186c2d7eab02f6c26c96f824d777c995a52dfdcf84d6254c6e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Urban Larsson",
+      "Hikaru Manabe"
+    ],
+    "locator": "Section Seven, Question Twenty, first part on page nineteen, with definitions on page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Larsson and Manabe posed the two requests in the first part of Question Twenty and proved the primitive quadratic special case in Theorem Nine. The arithmetic formula in this formalization uses the carries of the two floor terms.",
+    "revision": "90afb9bc0e1516aeffd0baace616ab29b509ec48",
+    "sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d"
+  },
+  "source_digest": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d",
+  "sources": {
+    "README.md": {
+      "sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a δ : ℕ), 0 < a → 0 < δ → Nat.Coprime a δ →\n    ∀ k : ℕ, 0 < k →\n      let q := a * δ\n      let h := (3 * δ + a) * a\n      let w := fun n : ℕ => n + a * (n / a) + (a + δ) * (n / δ)\n      let collides := fun x : ℕ =>\n        (∃ n : ℕ, w n = x) ∧ (∃ m : ℕ, w m = x + k)\n      letI : DecidablePred collides := fun x => Classical.propDecidable (collides x)\n      let t := k % h\n      let weight := fun d ℓ carry : ℕ =>\n        if carry = 0 then d - ℓ % d else ℓ % d\n      let count : ℕ :=\n        (Finset.range q).sum (fun ℓ =>\n          (Finset.range 2).sum (fun u =>\n            (Finset.range 2).sum (fun v =>\n              if t = w ℓ + a * u + (a + δ) * v then\n                weight a ℓ u * weight δ ℓ v\n              else 0)))\n      ((∃ x : ℕ, collides x) ↔\n        ∃ ℓ u v : ℕ, ℓ < q ∧ u < 2 ∧ v < 2 ∧\n          t = w ℓ + a * u + (a + δ) * v ∧\n          0 < weight a ℓ u ∧ 0 < weight δ ℓ v) ∧\n      (∀ j : ℕ, ((Finset.Ico (j * h) ((j + 1) * h)).filter collides).card = count)\n",
+    "state": "preparing",
+    "target_digest": "dfeff8fbb37fc186c2d7eab02f6c26c96f824d777c995a52dfdcf84d6254c6e5"
+  },
+  "target_id": "proposition"
+}

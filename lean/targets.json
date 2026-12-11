@@ -24,6 +24,30 @@
           "value": "该命题对每对互素正参数和每个正移位给出碰撞集非空的判据，并确定每个堆周期内发生碰撞的堆大小的确切个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit parameters, the zero offset and the zero period index are in scope. Positive multiples of the heap period have zero shift remainder. The carry with value one contributes zero for a zero divisor remainder. Half-open endpoints count each heap in its own period.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives a biconditional with a bounded residue test using two positive weights. The second gives a natural cardinality equal to an explicit finite sum in every half-open heap period.",
+          "correspondence": "The same bracket expression and lower collision endpoint occur in both statements. The residue test answers the nonemptiness request and the sum computes the requested period count from the given parameters and shift.",
+          "definitions": "Natural division by a positive denominator implements each floor. Two independent natural index witnesses implement membership of a heap and its forward shift in the actual image. The target names the index period and packages the two carry counts as natural weights.",
+          "hypotheses": "The two parameters are universally quantified coprime positive natural numbers and the shift is an arbitrary positive natural number. Natural indices and heaps begin at zero. The domain includes all three parameter regimes in Question Twenty.",
+          "reviewer": "site-review-cWKs47t3m7MTL0dUghGZlLokUgQbI839myFvG_AVVjc",
+          "scope": "The two conclusions cover the first numbered part of Question Twenty. The three-region residue pattern and the questions about arbitrary finite bracket expressions are separately stated parts of the paper.",
+          "source_statement": "Section Seven, Question Twenty, defines the sequence, its image, the positive-shift collision set and the heap-period count on page eighteen. Its first numbered part asks both for the nonempty shifts and for the count on page nineteen."
+        },
+        "dependencies": "Equation Fifteen supplies the heap drift across the index period in the source. The Lean target imports Mathlib and gives its own sequence, predicate and weights. The target states the classification and the cardinality as proof obligations.",
+        "domains": "Parameters, shifts, indices, heaps, remainders, carries, weights and cardinalities use natural numbers. The parameters and shift are strictly positive. The formal half-open interval contains precisely the natural heaps in one aligned period.",
+        "evidence": {
+          "audit_sha256": "6c11ee7e7b1f5048d6e8ac897eb59fef67e2aad1be059489c672cb377c1ab147",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3551bbf38f51d635d826f16e0975cd3b6e22b4ef7789fdef5465c1972ad215d"
+        },
+        "nonvacuity": "The two unit parameters satisfy positivity and coprimality. Their bracket sequence consists of multiples of four. A shift of four has collisions, while a shift of one has none, so both sides of the classification have genuine instances.",
+        "preparer": "site-publication-90afb9bc0e1516aeffd0baace616ab29b509ec48",
+        "reviewer": "site-review-cWKs47t3m7MTL0dUghGZlLokUgQbI839myFvG_AVVjc",
+        "source_sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d",
+        "target_digest": "dfeff8fbb37fc186c2d7eab02f6c26c96f824d777c995a52dfdcf84d6254c6e5"
+      },
       "source": {
         "authors": [
           "Urban Larsson",
@@ -35,7 +59,7 @@
         "revision": "90afb9bc0e1516aeffd0baace616ab29b509ec48",
         "sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfeff8fbb37fc186c2d7eab02f6c26c96f824d777c995a52dfdcf84d6254c6e5"
     }
   }
