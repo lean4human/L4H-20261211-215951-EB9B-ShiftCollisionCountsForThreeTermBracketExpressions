@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215951-EB9B-ShiftCollisionCountsForThreeTermBracketExpressions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the bracket sequence, its image, and its collision set by\n\n$$\nw_n=n+a\\left\\lfloor\\frac{n}{a}\\right\\rfloor+(a+\\delta)\\left\\lfloor\\frac{n}{\\delta}\\right\\rfloor,\\qquad W=\\{w_n:n\\ge 0\\},\\qquad C(k)=\\{x\\in W:x+k\\in W\\}.\n$$\n\nFor which shifts $k$ is $C(k)$ nonempty, and how many collisions occur in one heap period of length $h=(3\\delta+a)a$? Establish the following arithmetic classification and count.\n\nPut $q=a\\delta$ and $t=k\\bmod h$. For $d>0$, $0\\le\\ell<q$, and $e\\in\\{0,1\\}$, set\n\n$$\nB_d(\\ell,e)=\\begin{cases}\nd-(\\ell\\bmod d),&e=0,\\\\\n\\ell\\bmod d,&e=1.\n\\end{cases}\n$$\n\nShow that $C(k)$ is nonempty exactly when there are $0\\le\\ell<q$ and $u,v\\in\\{0,1\\}$ satisfying\n\n$$\nt=w_\\ell+au+(a+\\delta)v,\\qquad B_a(\\ell,u)>0,\\qquad B_\\delta(\\ell,v)>0.\n$$\n\nShow also that for every integer $j\\ge 0$,\n\n$$\n\\left|C(k)\\cap[jh,(j+1)h)\\right|=\n\\sum_{\\ell=0}^{q-1}\\ \\sum_{u=0}^{1}\\ \\sum_{v=0}^{1}\n\\mathbf{1}_{\\{t=w_\\ell+au+(a+\\delta)v\\}}\\,\nB_a(\\ell,u)B_\\delta(\\ell,v).\n$$\n\nHere $\\mathbf{1}_{\\{P\\}}$ equals one when $P$ holds and zero otherwise. Each element of the collision set is counted once.",
+          "title": "Shift collisions of three-term bracket expressions",
+          "value": "The target gives a criterion for every positive shift to have a collision and determines the exact number of colliding heap sizes in each period for every pair of coprime positive parameters."
+        },
+        "zh": {
+          "statement": "定义括号数列、值域和碰撞集如下。\n\n$$\nw_n=n+a\\left\\lfloor\\frac{n}{a}\\right\\rfloor+(a+\\delta)\\left\\lfloor\\frac{n}{\\delta}\\right\\rfloor,\\qquad W=\\{w_n:n\\ge 0\\},\\qquad C(k)=\\{x\\in W:x+k\\in W\\}.\n$$\n\n哪些移位 $k$ 使 $C(k)$ 非空？在长度为 $h=(3\\delta+a)a$ 的一个堆周期中，有多少个碰撞？请证明以下算术判据和计数公式。\n\n令 $q=a\\delta$，$t=k\\bmod h$。对 $d>0$、$0\\le\\ell<q$ 和 $e\\in\\{0,1\\}$，定义\n\n$$\nB_d(\\ell,e)=\\begin{cases}\nd-(\\ell\\bmod d),&e=0,\\\\\n\\ell\\bmod d,&e=1.\n\\end{cases}\n$$\n\n证明 $C(k)$ 非空当且仅当存在 $0\\le\\ell<q$ 和 $u,v\\in\\{0,1\\}$ 满足\n\n$$\nt=w_\\ell+au+(a+\\delta)v,\\qquad B_a(\\ell,u)>0,\\qquad B_\\delta(\\ell,v)>0.\n$$\n\n并证明对每个整数 $j\\ge 0$，都有\n\n$$\n\\left|C(k)\\cap[jh,(j+1)h)\\right|=\n\\sum_{\\ell=0}^{q-1}\\ \\sum_{u=0}^{1}\\ \\sum_{v=0}^{1}\n\\mathbf{1}_{\\{t=w_\\ell+au+(a+\\delta)v\\}}\\,\nB_a(\\ell,u)B_\\delta(\\ell,v).\n$$\n\n其中 $\\mathbf{1}_{\\{P\\}}$ 在 $P$ 成立时为一，否则为零。碰撞集的每个元素只计一次。",
+          "title": "三项括号表达式的移位碰撞",
+          "value": "该命题对每对互素正参数和每个正移位给出碰撞集非空的判据，并确定每个堆周期内发生碰撞的堆大小的确切个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Urban Larsson",
+          "Hikaru Manabe"
+        ],
+        "locator": "Section Seven, Question Twenty, first part on page nineteen, with definitions on page eighteen.",
+        "path": "README.md",
+        "prior_credit": "Larsson and Manabe posed the two requests in the first part of Question Twenty and proved the primitive quadratic special case in Theorem Nine. The arithmetic formula in this formalization uses the carries of the two floor terms.",
+        "revision": "90afb9bc0e1516aeffd0baace616ab29b509ec48",
+        "sha256": "6fe4fa68c65203fc0d4fe8b569f6ec2960caccf74c23493c94a6ee279fe67b1d"
+      },
+      "state": "preparing",
+      "target_digest": "dfeff8fbb37fc186c2d7eab02f6c26c96f824d777c995a52dfdcf84d6254c6e5"
+    }
+  }
 }
